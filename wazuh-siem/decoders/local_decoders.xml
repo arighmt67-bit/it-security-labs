@@ -1,0 +1,27 @@
+<!--
+  Custom Wazuh Log Decoders
+  Author: Ari Rahmat Romadhon (arighmt67-bit)
+  Purpose: Custom log normalization and parsing for Endpoint Hardening & WAF Ingress Logs
+-->
+
+<!-- Decoder for Zero-Trust Endpoint Hardening & Local Script Audit Logs -->
+<decoder name="endpoint_zerotrust">
+  <prematch type="pcre2">^\[ZEROTRUST_AUDIT\] </prematch>
+</decoder>
+
+<decoder name="endpoint_zerotrust_child">
+  <parent>endpoint_zerotrust</parent>
+  <regex type="pcre2">^\[ZEROTRUST_AUDIT\]\s+(\S+)\s+(\S+):\s+(.*)$</regex>
+  <order>action, status, extra_data</order>
+</decoder>
+
+<!-- Decoder for Cloudflare WAF Ingress & Blocked Request Telemetry -->
+<decoder name="cloudflare_waf">
+  <prematch type="pcre2">^\[CLOUDFLARE_WAF\] </prematch>
+</decoder>
+
+<decoder name="cloudflare_waf_child">
+  <parent>cloudflare_waf</parent>
+  <regex type="pcre2">^\[CLOUDFLARE_WAF\]\s+client_ip=(\S+)\s+method=(\S+)\s+uri=(\S+)\s+action=(\S+)\s+rule_id=(\S+)</regex>
+  <order>srcip, protocol, url, action, id</order>
+</decoder>

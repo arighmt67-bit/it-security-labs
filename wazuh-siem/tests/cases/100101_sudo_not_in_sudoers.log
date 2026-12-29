@@ -1,0 +1,1 @@
+Dec 29 10:00:01 lab-host sudo:    labuser : labuser is not in the sudoers file.  This incident will be reported. ; TTY=pts/0 ; PWD=/home/labuser ; USER=root ; COMMAND=/bin/bash

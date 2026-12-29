@@ -1,0 +1,1 @@
+[CLOUDFLARE_WAF] client_ip=203.0.113.10 method=GET uri=/health action=log rule_id=hc01

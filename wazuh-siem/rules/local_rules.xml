@@ -1,0 +1,97 @@
+<!--
+  Wazuh Detection Rules: Endpoint & Privilege Security
+  Author: Ari Rahmat Romadhon (arighmt67-bit)
+  Scope: home lab (tested with wazuh-logtest)
+  Framework Alignment: MITRE ATT&CK & CIS Controls
+-->
+
+<group name="lab,endpoint,security_hardening,">
+
+  <!-- ========================================================== -->
+  <!-- 1. PRIVILEGE ESCALATION & SUDOERS VIOLATION               -->
+  <!-- MITRE ATT&CK: T1548.003 (Sudo and Sudo Caching)            -->
+  <!-- ========================================================== -->
+  <rule id="100101" level="8">
+    <if_group>syslog</if_group>
+    <match>is not in the sudoers file</match>
+    <description>BlueTeam: Unauthorized standard user attempted sudo execution (Potential Privilege Escalation)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>privilege_escalation,pci_dss_10.2.4,iso27001_A.9.2,</group>
+  </rule>
+
+  <rule id="100102" level="12" frequency="3" timeframe="60">
+    <if_matched_sid>100101</if_matched_sid>
+    <same_srcuser />
+    <description>BlueTeam CRITICAL: Repeated sudo violation by unauthorized user within 60s (Brute-force / Active Intrusion)</description>
+    <mitre>
+      <id>T1548.003</id>
+      <id>T1110</id>
+    </mitre>
+    <group>privilege_escalation,active_response,</group>
+  </rule>
+
+  <!-- ========================================================== -->
+  <!-- 2. SUSPICIOUS FILE DOWNLOAD & INGRESS TOOL TRANSFER        -->
+  <!-- MITRE ATT&CK: T1105 (Ingress Tool Transfer) & T1059 (CLI)  -->
+  <!-- ========================================================== -->
+  <rule id="100201" level="10">
+    <regex type="pcre2">(curl|wget)\s+.*(-O|--output|>)\s+(/tmp/|/dev/shm/|/private/tmp/)</regex>
+    <description>BlueTeam HIGH: Binary/Payload downloaded directly to temporary directory via CLI</description>
+    <mitre>
+      <id>T1105</id>
+      <id>T1059.004</id>
+    </mitre>
+    <group>initial_access,execution,</group>
+  </rule>
+
+  <!-- ========================================================== -->
+  <!-- 3. UNAUTHORIZED PERSISTENCE (LAUNCHAGENT / CRON MODIFIED)  -->
+  <!-- MITRE ATT&CK: T1543.001 (Launch Agent) & T1053 (Scheduled)  -->
+  <!-- ========================================================== -->
+  <rule id="100301" level="11">
+    <if_group>syscheck</if_group>
+    <match>/Library/LaunchAgents|/Library/LaunchDaemons|/etc/cron</match>
+    <description>BlueTeam ALERT: System persistence directory modified (New LaunchDaemon/Cron entry)</description>
+    <mitre>
+      <id>T1543.001</id>
+      <id>T1053.003</id>
+    </mitre>
+    <group>persistence,integrity_monitoring,</group>
+  </rule>
+
+  <!-- ========================================================== -->
+  <!-- 4. PHYSICAL MEDIA / REMOVABLE STORAGE EXFILTRATION          -->
+  <!-- MITRE ATT&CK: T1052.001 (Exfiltration over USB)            -->
+  <!-- ========================================================== -->
+  <rule id="100401" level="9">
+    <match>USB Mass Storage device detected|diskutil mount|removable media attached</match>
+    <description>BlueTeam WARNING: Unauthorized USB removable storage device connected (DLP Policy Violation)</description>
+    <mitre>
+      <id>T1052.001</id>
+    </mitre>
+    <group>dlp,removable_media,iso27001_A.8.7,</group>
+  </rule>
+
+  <!-- ========================================================== -->
+  <!-- 5. CLOUDFLARE WAF INGRESS TELEMETRY PARSING               -->
+  <!-- MITRE ATT&CK: T1110 (Brute Force) & T1190 (Exploit Public) -->
+  <!-- ========================================================== -->
+  <rule id="100501" level="5">
+    <decoded_as>cloudflare_waf</decoded_as>
+    <description>Cloudflare WAF security event processed</description>
+    <group>waf,cloudflare,web,</group>
+  </rule>
+
+  <rule id="100502" level="10">
+    <if_sid>100501</if_sid>
+    <action>block</action>
+    <description>BlueTeam ALERT: Cloudflare WAF dropped malicious traffic targeting origin</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>waf,attack_blocked,cloudflare,</group>
+  </rule>
+
+</group>

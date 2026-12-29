@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks detect --source . --no-banner --redact
+
+  wazuh-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: XML well-formedness
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+          xmllint --noout wazuh-siem/rules/local_rules.xml
+          xmllint --noout <(echo '<root>'; cat wazuh-siem/decoders/local_decoders.xml; echo '</root>')
+      - name: wazuh-logtest against sample logs
+        run: ./wazuh-siem/tests/run_logtest.sh
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck (errors only) + bash -n
+        run: |
+          files=$(git ls-files '*.sh')
+          shellcheck -S error $files
+          for f in $files; do bash -n "$f"; done
+      - name: PowerShell parser
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($s in Get-ChildItem -Recurse -Filter *.ps1) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { Write-Host "FAIL $($s.Name)"; $errors | Out-String | Write-Host; $failed = $true }
+            else { Write-Host "OK   $($s.Name)" }
+          }
+          if ($failed) { exit 1 }
+      - name: Python syntax
+        run: python3 -m py_compile cloudflare-waf/scripts/sync_cloudflare_origin.py
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare-waf/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check
+      - run: terraform init -backend=false
+      - run: terraform validate
