@@ -1,0 +1,6 @@
+#cloud-config
+# Keep the image unpatched so the first scan shows real findings.
+package_update: false
+package_upgrade: false
+runcmd:
+  - systemctl disable --now apt-daily.timer apt-daily-upgrade.timer unattended-upgrades.service || true

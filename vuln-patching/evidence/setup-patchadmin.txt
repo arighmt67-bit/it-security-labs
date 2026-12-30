@@ -1,0 +1,13 @@
+/tmp/tmp.0dJ5y0cy6Q: parsed OK
+Installed /etc/sudoers.d/90-patchadmin:
+Matching Defaults entries for patchadmin on vuln-lab:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin,
+    use_pty, !authenticate, logfile=/var/log/sudo-patchadmin.log, log_year,
+    loglinelen=0, !lecture, env_keep+=DEBIAN_FRONTEND
+
+User patchadmin may run the following commands on vuln-lab:
+    (root) /usr/bin/apt-get update, /usr/bin/apt-get -y upgrade,
+        /usr/bin/apt-get -y dist-upgrade, /usr/bin/apt-get -y autoremove
+        --purge, /usr/sbin/unattended-upgrade --dry-run --debug,
+        /usr/sbin/reboot

@@ -1,0 +1,14 @@
+# patchadmin may patch packages and reboot, nothing else (no shell, no file reads, no user changes).
+Cmnd_Alias PATCHING = /usr/bin/apt-get update, \
+                      /usr/bin/apt-get -y upgrade, \
+                      /usr/bin/apt-get -y dist-upgrade, \
+                      /usr/bin/apt-get -y autoremove --purge, \
+                      /usr/sbin/unattended-upgrade --dry-run --debug, \
+                      /usr/sbin/reboot
+
+# !authenticate: the account has no password, so anything outside PATCHING is refused as
+# "command not allowed" and logged to syslog (auth.log) where Wazuh can read it.
+# loglinelen=0 keeps each entry in the dedicated log file on one line.
+Defaults:patchadmin !authenticate, logfile=/var/log/sudo-patchadmin.log, log_year, loglinelen=0, !lecture
+Defaults:patchadmin env_keep += "DEBIAN_FRONTEND"
+patchadmin ALL=(root) PATCHING

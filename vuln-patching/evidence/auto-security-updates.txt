@@ -1,0 +1,13 @@
+Created symlink /etc/systemd/system/timers.target.wants/apt-daily.timer → /lib/systemd/system/apt-daily.timer.
+Created symlink /etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer → /lib/systemd/system/apt-daily-upgrade.timer.
+Synchronizing state of unattended-upgrades.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable unattended-upgrades
+Created symlink /etc/systemd/system/multi-user.target.wants/unattended-upgrades.service → /lib/systemd/system/unattended-upgrades.service.
+== Timers
+NEXT                        LEFT     LAST                        PASSED   UNIT                    ACTIVATES
+Thu 2026-12-31 02:32:11 WIB 10h left Wed 2026-12-30 15:35:10 WIB 8min ago apt-daily.timer         apt-daily.service
+Thu 2026-12-31 06:15:11 WIB 14h left Wed 2026-12-30 15:35:10 WIB 8min ago apt-daily-upgrade.timer apt-daily-upgrade.service
+
+== Allowed origins (dry run)
+Allowed origins are: o=Ubuntu,a=jammy, o=Ubuntu,a=jammy-security, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security, o=Ubuntu,a=jammy-security, o=UbuntuESMApps,a=jammy-apps-security, o=UbuntuESM,a=jammy-infra-security
+No packages found that can be upgraded unattended and no pending auto-removals

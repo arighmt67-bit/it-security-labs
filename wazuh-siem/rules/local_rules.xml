@@ -94,4 +94,22 @@
     <group>waf,attack_blocked,cloudflare,</group>
   </rule>
 
+  <!-- ========================================================== -->
+  <!-- 6. PATCHING ACCOUNT OUTSIDE ITS ALLOWED COMMANDS           -->
+  <!-- patchadmin may only run apt-get patching commands (see     -->
+  <!-- vuln-patching/config/sudoers-patchadmin). Anything else is  -->
+  <!-- logged by sudo as "command not allowed".                    -->
+  <!-- MITRE ATT&CK: T1548.003 (Sudo) & T1078.003 (Local Accounts) -->
+  <!-- ========================================================== -->
+  <rule id="100601" level="10">
+    <if_group>syslog</if_group>
+    <match>patchadmin : command not allowed</match>
+    <description>BlueTeam HIGH: Patching account tried a sudo command outside its allowed patch commands</description>
+    <mitre>
+      <id>T1548.003</id>
+      <id>T1078.003</id>
+    </mitre>
+    <group>privilege_escalation,privileged_account,iso27001_A.8.2,</group>
+  </rule>
+
 </group>

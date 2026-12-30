@@ -1,0 +1,1 @@
+Dec 30 15:40:50 lab-host sudo: patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
