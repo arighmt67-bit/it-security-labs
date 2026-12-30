@@ -1,0 +1,7 @@
+40 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+4 upgraded, 4 newly installed, 0 to remove and 0 not upgraded.
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Reboot required by:
+libc6
+linux-image-5.15.0-217-generic
+linux-base

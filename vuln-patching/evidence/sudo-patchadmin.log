@@ -1,0 +1,41 @@
+Dec 30 15:37:12 2026 : patchadmin : a password is required ;
+    PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/bin/bash -c id
+Dec 30 15:37:12 2026 : patchadmin : a password is required ;
+    PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/cat
+    /etc/shadow
+Dec 30 15:37:12 2026 : patchadmin : a password is required ;
+    PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/sbin/useradd
+    backdoor
+Dec 30 15:37:12 2026 : patchadmin : a password is required ;
+    PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/apt-get
+    install -y netcat-openbsd
+Dec 30 15:37:12 2026 : patchadmin : a password is required ;
+    PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/vi
+    /etc/sudoers
+Dec 30 15:37:18 2026 : patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ;
+    ENV=DEBIAN_FRONTEND=noninteractive ; COMMAND=/usr/bin/apt-get update
+Dec 30 15:37:22 2026 : patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ;
+    ENV=DEBIAN_FRONTEND=noninteractive ; COMMAND=/usr/bin/apt-get -y upgrade
+Dec 30 15:37:46 2026 : patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ;
+    ENV=DEBIAN_FRONTEND=noninteractive ; COMMAND=/usr/bin/apt-get -y
+    dist-upgrade
+Dec 30 15:38:13 2026 : patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ;
+    ENV=DEBIAN_FRONTEND=noninteractive ; COMMAND=/usr/bin/apt-get -y autoremove
+    --purge
+Dec 30 15:38:20 2026 : patchadmin : PWD=/home/ubuntu ; USER=root ;
+    COMMAND=/usr/sbin/reboot
+Dec 30 15:39:34 2026 : patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ;
+    ENV=DEBIAN_FRONTEND=noninteractive ; COMMAND=/usr/bin/apt-get -y autoremove
+    --purge
+Dec 30 15:40:18 2026 : patchadmin : a password is required ; PWD=/home/ubuntu ;
+    USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec 30 15:40:18 2026 : patchadmin : a password is required ; PWD=/home/ubuntu ;
+    USER=root ; COMMAND=/usr/sbin/useradd x
+Dec 30 15:40:18 2026 : patchadmin : a password is required ; PWD=/home/ubuntu ;
+    USER=root ; COMMAND=/bin/bash -c id
+Dec 30 15:40:50 2026 : patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/bin/bash -c id
+Dec 30 15:40:50 2026 : patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec 30 15:40:50 2026 : patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/sbin/useradd backdoor
+Dec 30 15:40:50 2026 : patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/apt-get install -y netcat-openbsd
+Dec 30 15:40:50 2026 : patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/vi /etc/sudoers
+Dec 30 15:40:50 2026 : patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/apt-get update

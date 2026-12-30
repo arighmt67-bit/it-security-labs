@@ -1,0 +1,3 @@
+Dec 30 15:40:50 vuln-lab sudo: patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/apt-get install -y netcat-openbsd
+Dec 30 15:40:50 vuln-lab sudo: patchadmin : command not allowed ; PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/vi /etc/sudoers
+Dec 30 15:40:50 vuln-lab sudo: patchadmin : PWD=/home/ubuntu/vuln-patching ; USER=root ; COMMAND=/usr/bin/apt-get update
